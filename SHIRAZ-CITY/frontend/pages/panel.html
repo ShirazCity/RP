@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>داشبورد بازیکن | SHIRAZ CITY</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body class="player-dashboard">
+<div class="shell" id="panelRoot">
+
+  <aside class="side" id="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-logo">
+        <img src="/assets/shiraz-city-logo.jpg" alt="SHIRAZ CITY">
+      </span>
+      <span class="brand-copy">
+        <b>SHIRAZ CITY</b>
+        <small></small>
+      </span>
+    </a>
+
+    <div class="side-profile">
+      <div class="profile-avatar">
+        <img src="/assets/shiraz-city-logo.jpg" alt="پروفایل بازیکن">
+      </div>
+      <div class="profile-info">
+        <strong id="sidebarPlayerName">بازیکن</strong>
+        <small>PLAYER ACCOUNT</small>
+      </div>
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="nav-title">منوی اصلی</div>
+    <nav class="nav" id="nav" aria-label="منوی پنل بازیکن"></nav>
+
+    <div class="sidebar-promo">
+      <div class="promo-symbol">
+        <img src="/assets/shiraz-city-logo.jpg" alt="">
+      </div>
+      <strong>SHIRAZ CITY</strong>
+      <p>دنیای جدید، تجربه‌ای متفاوت</p>
+      <span></span>
+    </div>
+
+    <div class="side-foot">
+      <span></span>
+      <small></small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="top-heading">
+        <div class="breadcrumb">
+          <span>SHIRAZ CITY</span>
+          <i>/</i>
+          <span></span>
+        </div>
+        <h1 id="heading">نمای کلی</h1>
+        <p id="who">در حال دریافت اطلاعات...</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn site-btn" href="/">
+          <span>مشاهده سایت</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button class="btn danger" id="logout" type="button">
+          خروج از حساب
+        </button>
+      </div>
+    </header>
+
+    <div id="message" class="notice hidden" role="status"></div>
+
+    <section class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-dot"></span>
+           DASHBOARD
+        </div>
+
+        <h2>به شیراز سیتی خوش آمدید</h2>
+        <p>
+         
+         
+        </p>
+
+        <div class="hero-actions">
+          <button class="hero-button" id="ticketShortcut" type="button">
+            پشتیبانی و تیکت‌ها
+            <span>←</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-circle">
+          <img src="/assets/shiraz-city-logo.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="hero-decoration"></div>
+    </section>
+
+    <section class="dashboard-content">
+      <div class="section-heading">
+        <div>
+          <span class="section-label"></span>
+          <h2>مرکز اطلاعات شما</h2>
+          <p>نمای کلی حساب و آخرین فعالیت‌های شما</p>
+        </div>
+        <span class="section-caption"></span>
+      </div>
+
+      <div id="content">
+        <div class="loading-state">
+          <span class="loading-spinner"></span>
+          <p>در حال دریافت اطلاعات داشبورد...</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dashboard-footer">
+      <div class="footer-brand">
+        <img src="/assets/shiraz-city-logo.jpg" alt="">
+        <span>SHIRAZ CITY</span>
+      </div>
+      <span>تمام حقوق برای SHIRAZ CITY محفوظ است.</span>
+      <span>ShirazCity . 2026</span>
+    </footer>
+  </main>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

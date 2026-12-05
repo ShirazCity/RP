@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6f5">
+  <title>SHIRAZ CITY | Control Center</title>
+  <link rel="stylesheet" href="/admin-system/control.css">
+</head>
+<body>
+
+  <div id="fatal" class="fatal" hidden></div>
+
+  <div class="app" id="app" hidden>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <img
+          class="brand-logo"
+          src="/admin-system/shiraz-city-logo.jpg"
+          alt="SHIRAZ CITY Logo"
+        >
+        <div>
+          <strong>SHIRAZ CITY</strong>
+          <small>CONTROL CENTER</small>
+        </div>
+      </div>
+
+      <div class="side-label">مدیریت اصلی</div>
+
+      <nav id="navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <span>▦</span> داشبورد
+        </button>
+        <button class="nav-item" data-page="accounts">
+          <span>♙</span> مدیریت حساب‌ها
+        </button>
+        <button class="nav-item" data-page="tickets">
+          <span>✉</span> تیکت‌ها
+        </button>
+        <button class="nav-item" data-page="admins">
+          <span>♜</span> مدیریت ادمین‌ها
+        </button>
+        <button class="nav-item" data-page="team">
+          <span>✦</span> تیم مدیریت سایت
+        </button>
+        <button class="nav-item" data-page="announcements">
+          <span>▤</span> اطلاعیه‌ها
+        </button>
+        <button class="nav-item" data-page="logs">
+          <span>◷</span> گزارش فعالیت‌ها
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <div class="avatar" id="avatar">A</div>
+          <div class="admin-info">
+            <strong id="adminName">مدیر</strong>
+            <small id="adminRank">Administrator</small>
+          </div>
+        </div>
+        <button class="logout-button" id="logout">
+          خروج از حساب
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-heading">
+          <img class="topbar-logo" src="/admin-system/shiraz-city-logo.jpg" alt="لوگوی شیراز سیتی">
+          <div><h1 id="pageTitle">داشبورد</h1>
+          <p id="pageSubtitle">مرکز مدیریت SHIRAZ CITY</p></div>
+        </div>
+        <button class="refresh-button" id="refresh">
+          ↻ بروزرسانی
+        </button>
+      </header>
+
+      <div id="notice" class="notice" hidden></div>
+
+      <section id="view" class="content">
+        <div class="loading">در حال بارگذاری...</div>
+      </section>
+
+      <footer class="footer">
+        SHIRAZ CITY CONTROL CENTER
+        <span>Management System</span>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="/admin-system/control.js"></script>
+</body>
+</html>

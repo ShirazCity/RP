@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6f5">
+  <title>ورود مدیریت | SHIRAZ CITY</title>
+  <link rel="stylesheet" href="/admin-system/control.css">
+</head>
+<body class="login-page">
+
+  <main class="login-card">
+
+    <img
+      class="login-logo"
+      src="/admin-system/shiraz-city-logo.jpg"
+      alt="SHIRAZ CITY Logo"
+    >
+
+    <div class="login-heading">
+      <h1>SHIRAZ CITY</h1>
+      <p>CONTROL CENTER</p>
+    </div>
+
+    <div class="login-divider"></div>
+
+    <h2>ورود مدیران</h2>
+    <p class="login-description">
+      برای ورود به مرکز مدیریت اطلاعات خود را وارد کنید.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="username">نام کاربری</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        placeholder="نام کاربری"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">رمز عبور</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="رمز عبور"
+        autocomplete="current-password"
+        required
+      >
+
+      <div id="loginError" class="login-error" hidden></div>
+
+      <button type="submit" id="loginButton">
+        ورود به پنل مدیریت
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      SHIRAZ CITY © 2026
+    </div>
+
+  </main>
+
+<script>
+const form = document.getElementById('loginForm');
+const errorBox = document.getElementById('loginError');
+const loginButton = document.getElementById('loginButton');
+
+async function getCsrf() {
+  const response = await fetch('/api/csrf', {
+    method: 'GET',
+    credentials: 'same-origin',
+    headers: {
+      Accept: 'application/json'
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || !data.csrfToken) {
+    throw new Error(
+      data.error || 'دریافت اطلاعات امنیتی ورود ناموفق بود.'
+    );
+  }
+
+  return data.csrfToken;
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  errorBox.hidden = true;
+  loginButton.disabled = true;
+  loginButton.textContent = 'در حال بررسی...';
+
+  try {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    const csrfToken = await getCsrf();
+
+    const response = await fetch('/api/auth/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrfToken
+      },
+      body: JSON.stringify({
+        username,
+        password
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || 'نام کاربری یا رمز عبور صحیح نیست.'
+      );
+    }
+
+    const meResponse = await fetch('/api/auth/me', {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: {
+        Accept: 'application/json'
+      }
+    });
+
+    const me = await meResponse.json().catch(() => ({}));
+
+    if (!meResponse.ok || !me.user || !me.user.isAdmin) {
+      throw new Error('این حساب دسترسی مدیریت ندارد.');
+    }
+
+    window.location.replace('/admin-system/');
+
+  } catch (error) {
+    errorBox.textContent = error.message || 'خطا در ورود';
+    errorBox.hidden = false;
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = 'ورود به پنل مدیریت';
+  }
+});
+</script>
+
+</body>
+</html>
